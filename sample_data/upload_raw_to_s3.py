@@ -1,7 +1,8 @@
 import os
 import uuid
 import boto3
-from datetime import datetime
+import random
+from datetime import datetime, timedelta
 
 # Bucket name - you can change this to match your actual environment
 BUCKET_NAME = "ads-analytics-dev-raw" 
@@ -41,8 +42,11 @@ def generate_and_upload_s3_data():
         unique_id = uuid.uuid4().hex[:6]
         file_name = f"report_{timestamp}_{unique_id}.csv"
         
+        # Generate random stat_date
+        stat_date = (datetime.now() - timedelta(days=random.randint(0, 30))).strftime("%Y-%m-%d")
+        
         # S3 Key structure
-        s3_key = f"sp/{account_id}/{marketplace_id}/{report_type}/{file_name}"
+        s3_key = f"sp/{account_id}/{marketplace_id}/{report_type}/{stat_date}/{file_name}"
         
         # Create mock data file content
         mock_csv_content = f"id,account_id,marketplace_id,report_type,status\n1,{account_id},{marketplace_id},{report_type},SUCCESS\n"
